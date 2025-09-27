@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Timbratore Digitale</title>
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+  button { font-size: 2em; padding: 20px 40px; margin: 20px; cursor: pointer; width: 200px; }
+</style>
+</head>
+<body>
+  <h1>Timbratore Digitale</h1>
+  <button onclick="timbratura('Entrata')">Entrata</button>
+  <button onclick="timbratura('Uscita')">Uscita</button>
+
+  <script>
+    // Qui va l'URL della tua App Web di Google Script
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzs5_2T_0BZyZPw8sBkkxl2JEIltpH4HOcxWtmthkSR8nKRcgGMmXsxIgku2utOEa4O/exec";
+
+    function timbratura(tipo) {
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        body: JSON.stringify({ tipo }),
+      })
+      .then(res => res.json())
+      .then(res => {
+        if(res.status === "ok"){
+          alert("Registrazione effettuata!");
+        } else {
+          alert("Errore nella registrazione");
+        }
+      })
+      .catch(err => alert("Errore: " + err));
+    }
+  </script>
+</body>
+</html>
